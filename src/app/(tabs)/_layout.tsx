@@ -1,7 +1,12 @@
 import { Ionicons } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
+import type { ColorValue } from 'react-native';
 
 import { colors } from '@/core/theme/tokens';
+
+function resolveIconColor(color: ColorValue): string {
+  return typeof color === 'string' ? color : colors.muted;
+}
 
 export default function TabsLayout() {
   return (
@@ -31,7 +36,11 @@ export default function TabsLayout() {
         options={{
           title: 'Home',
           tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons name={focused ? 'home' : 'home-outline'} size={size} color={color} />
+            <Ionicons
+              name={focused ? 'home' : 'home-outline'}
+              size={size}
+              color={resolveIconColor(color)}
+            />
           ),
         }}
       />
@@ -40,7 +49,11 @@ export default function TabsLayout() {
         options={{
           title: 'Records',
           tabBarIcon: ({ color, size, focused }) => (
-            <Ionicons name={focused ? 'list' : 'list-outline'} size={size} color={color} />
+            <Ionicons
+              name={focused ? 'list' : 'list-outline'}
+              size={size}
+              color={resolveIconColor(color)}
+            />
           ),
         }}
       />
@@ -52,7 +65,7 @@ export default function TabsLayout() {
             <Ionicons
               name={focused ? 'add-circle' : 'add-circle-outline'}
               size={size}
-              color={color}
+              color={resolveIconColor(color)}
             />
           ),
         }}
@@ -65,7 +78,7 @@ export default function TabsLayout() {
             <Ionicons
               name={focused ? 'bar-chart' : 'bar-chart-outline'}
               size={size}
-              color={color}
+              color={resolveIconColor(color)}
             />
           ),
         }}
