@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 
-import { getTodayDateString } from '@/core/utils/date';
+import { getPastDateString, getTodayDateString } from '@/core/utils/date';
 import { recordRepository } from '@/features/records/data/recordRepository';
 import type { DailyTotals, HealthRecord, HealthRecordInput } from '@/features/records/model';
 
@@ -184,4 +184,27 @@ export function selectFilteredRecords(state: Pick<RecordState, 'records' | 'sear
     return state.records;
   }
   return state.records.filter((record) => record.date === state.searchDate);
+}
+
+export function selectLastNDaysTotals(records: readonly HealthRecord[], days: number): DailyTotals[] {
+  const byDate = new Map<string, DailyTotals>();
+  for (const record of records) {
+    const existing = byDate.get(record.date) ?? {
+      date: record.date,
+      steps: 0,
+      calories: 0,
+      water: 0,
+    };
+    existing.steps += record.steps;
+    existing.calories += record.calories;
+    existing.water += record.water;
+    byDate.set(record.date, existing);
+  }
+
+  const result: DailyTotals[] = [];
+  for (let offset = days - 1; offset >= 0; offset -= 1) {
+    const date = getPastDateString(offset);
+    result.push(byDate.get(date) ?? { date, steps: 0, calories: 0, water: 0 });
+  }
+  return result;
 }

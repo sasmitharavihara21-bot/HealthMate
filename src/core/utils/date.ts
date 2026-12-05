@@ -36,3 +36,33 @@ export function isValidCalendarDate(dateStr: string): boolean {
 export function isNotFutureDate(dateStr: string): boolean {
   return dateStr <= getTodayDateString();
 }
+
+const MONTH_NAMES = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+] as const;
+
+const DAY_INITIALS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'] as const;
+
+export function formatDisplayDate(date: Date = new Date()): string {
+  const day = date.getDate();
+  const month = MONTH_NAMES[date.getMonth()];
+  const year = date.getFullYear();
+  return `${day} ${month} ${year}`;
+}
+
+export function getDayInitial(dateStr: string): string {
+  const [yearStr, monthStr, dayStr] = dateStr.split('-');
+  const parsed = new Date(Number(yearStr), Number(monthStr) - 1, Number(dayStr));
+  return DAY_INITIALS[parsed.getDay()];
+}

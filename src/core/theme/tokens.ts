@@ -2,6 +2,7 @@ import { TextStyle } from 'react-native';
 
 export const colors = {
   water: '#1E6FD9',
+  waterLight: '#9EC3F2',
   waterTint: '#E8F1FC',
   calories: '#C62F26',
   caloriesTint: '#FBEAE9',
