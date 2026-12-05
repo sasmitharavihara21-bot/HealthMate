@@ -3,8 +3,12 @@ import { create } from 'zustand';
 import { getPastDateString, getTodayDateString } from '@/core/utils/date';
 import { recordRepository } from '@/features/records/data/recordRepository';
 import type { DailyTotals, HealthRecord, HealthRecordInput } from '@/features/records/model';
+import {
+  filterRecordsByRange,
+  type RecordFilterRange,
+} from '@/features/records/utils/dateRange';
 
-const UNDO_TIMEOUT_MS = 5000;
+const UNDO_TIMEOUT_MS = 4000;
 
 let undoTimer: ReturnType<typeof setTimeout> | null = null;
 
@@ -34,6 +38,7 @@ export interface RecordState {
   isLoading: boolean;
   error: string | null;
   searchDate: string | null;
+  filterRange: RecordFilterRange;
   lastDeleted: HealthRecord | null;
   loadRecords: () => Promise<void>;
   getRecordById: (id: number) => Promise<HealthRecord | null>;
@@ -43,6 +48,7 @@ export interface RecordState {
   undoDelete: () => Promise<boolean>;
   setSearchDate: (date: string | null) => void;
   clearSearch: () => void;
+  setFilterRange: (range: RecordFilterRange) => void;
   refreshToday: () => Promise<void>;
 }
 
@@ -63,6 +69,7 @@ export const useRecordStore = create<RecordState>((set, get) => ({
   isLoading: false,
   error: null,
   searchDate: null,
+  filterRange: 'all',
   lastDeleted: null,
 
   loadRecords: async () => {
@@ -128,6 +135,8 @@ export const useRecordStore = create<RecordState>((set, get) => ({
         return false;
       }
 
+      // If a second delete happens before the undo window expires, only the most recent
+      // deleted record is kept so a single-slot undo remains predictable.
       clearUndoTimer();
       if (existing) {
         undoTimer = setTimeout(() => {
@@ -159,12 +168,7 @@ export const useRecordStore = create<RecordState>((set, get) => ({
     clearUndoTimer();
     set({ isLoading: true, error: null, lastDeleted: null });
     try {
-      await recordRepository.create({
-        date: lastDeleted.date,
-        steps: lastDeleted.steps,
-        calories: lastDeleted.calories,
-        water: lastDeleted.water,
-      });
+      await recordRepository.restore(lastDeleted);
       const { records, todayTotals } = await fetchAllAndToday();
       set({ records, todayTotals, isLoading: false });
       return true;
@@ -182,6 +186,10 @@ export const useRecordStore = create<RecordState>((set, get) => ({
     set({ searchDate: null });
   },
 
+  setFilterRange: (range) => {
+    set({ filterRange: range });
+  },
+
   refreshToday: async () => {
     set({ error: null });
     try {
@@ -193,11 +201,13 @@ export const useRecordStore = create<RecordState>((set, get) => ({
   },
 }));
 
-export function selectFilteredRecords(state: Pick<RecordState, 'records' | 'searchDate'>): HealthRecord[] {
-  if (!state.searchDate) {
-    return state.records;
+export function selectFilteredRecords(
+  state: Pick<RecordState, 'records' | 'searchDate' | 'filterRange'>,
+): HealthRecord[] {
+  if (state.searchDate) {
+    return state.records.filter((record) => record.date === state.searchDate);
   }
-  return state.records.filter((record) => record.date === state.searchDate);
+  return filterRecordsByRange(state.records, state.filterRange);
 }
 
 export function selectLastNDaysTotals(records: readonly HealthRecord[], days: number): DailyTotals[] {

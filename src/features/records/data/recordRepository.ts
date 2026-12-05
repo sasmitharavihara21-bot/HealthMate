@@ -15,6 +15,15 @@ export const recordRepository = {
     };
   },
 
+  async restore(record: HealthRecord): Promise<HealthRecord> {
+    const db = await getDatabase();
+    await db.runAsync(
+      'INSERT INTO health_records (id, date, steps, calories, water) VALUES (?, ?, ?, ?, ?)',
+      [record.id, record.date, record.steps, record.calories, record.water],
+    );
+    return record;
+  },
+
   async getAll(): Promise<HealthRecord[]> {
     const db = await getDatabase();
     return db.getAllAsync<HealthRecord>(

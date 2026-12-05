@@ -3,6 +3,7 @@ import { StyleSheet, Text, View } from 'react-native';
 
 import { colors, radius, spacing, typography } from '@/core/theme';
 
+import { GhostButton } from './GhostButton';
 import { PrimaryButton } from './PrimaryButton';
 import type { IoniconName } from './TextField';
 
@@ -12,9 +13,19 @@ export interface EmptyStateProps {
   message: string;
   actionLabel?: string;
   onAction?: () => void;
+  secondaryActionLabel?: string;
+  onSecondaryAction?: () => void;
 }
 
-export function EmptyState({ icon, title, message, actionLabel, onAction }: EmptyStateProps) {
+export function EmptyState({
+  icon,
+  title,
+  message,
+  actionLabel,
+  onAction,
+  secondaryActionLabel,
+  onSecondaryAction,
+}: EmptyStateProps) {
   return (
     <View style={styles.container}>
       <View style={styles.iconCircle}>
@@ -24,6 +35,9 @@ export function EmptyState({ icon, title, message, actionLabel, onAction }: Empt
       <Text style={styles.message}>{message}</Text>
       {actionLabel && onAction ? (
         <PrimaryButton label={actionLabel} onPress={onAction} style={styles.button} />
+      ) : null}
+      {secondaryActionLabel && onSecondaryAction ? (
+        <GhostButton label={secondaryActionLabel} onPress={onSecondaryAction} />
       ) : null}
     </View>
   );

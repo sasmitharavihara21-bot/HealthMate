@@ -52,6 +52,23 @@ const MONTH_NAMES = [
   'December',
 ] as const;
 
+const SHORT_MONTH_NAMES = [
+  'Jan',
+  'Feb',
+  'Mar',
+  'Apr',
+  'May',
+  'Jun',
+  'Jul',
+  'Aug',
+  'Sep',
+  'Oct',
+  'Nov',
+  'Dec',
+] as const;
+
+const WEEKDAY_SHORT_NAMES = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
+
 const DAY_INITIALS = ['S', 'M', 'T', 'W', 'T', 'F', 'S'] as const;
 
 export function formatDisplayDate(date: Date = new Date()): string {
@@ -85,4 +102,21 @@ export function formatDisplayDateFromStr(dateStr: string): string {
     return dateStr;
   }
   return formatDisplayDate(parseLocalDate(dateStr));
+}
+
+export function formatShortMonthDate(dateStr: string): string {
+  if (!isValidCalendarDate(dateStr)) {
+    return dateStr;
+  }
+  const date = parseLocalDate(dateStr);
+  return `${date.getDate()} ${SHORT_MONTH_NAMES[date.getMonth()]} ${date.getFullYear()}`;
+}
+
+export function formatWeekdayShortDate(dateStr: string): string {
+  if (!isValidCalendarDate(dateStr)) {
+    return dateStr;
+  }
+  const date = parseLocalDate(dateStr);
+  const weekday = WEEKDAY_SHORT_NAMES[date.getDay()];
+  return `${weekday}, ${date.getDate()} ${SHORT_MONTH_NAMES[date.getMonth()]} ${date.getFullYear()}`;
 }

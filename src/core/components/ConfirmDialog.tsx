@@ -32,32 +32,33 @@ export function ConfirmDialog({
       onRequestClose={onCancel}
       accessibilityViewIsModal
     >
-      <Pressable
-        style={styles.backdrop}
-        onPress={onCancel}
-        accessibilityRole="button"
-        accessibilityLabel="Close dialog"
-      >
-        <Pressable style={styles.dialog} onPress={(e) => e.stopPropagation()}>
-          <Text style={styles.title}>{title}</Text>
-          <Text style={styles.message}>{message}</Text>
-          <View style={styles.actions}>
-            <GhostButton
-              label={cancelLabel}
+          <View style={styles.backdrop}>
+            <Pressable
+              style={StyleSheet.absoluteFill}
               onPress={onCancel}
-              color={colors.muted}
-              style={styles.actionButton}
+              accessibilityRole="button"
+              accessibilityLabel="Close dialog"
             />
-            <PrimaryButton
-              label={confirmLabel}
-              onPress={onConfirm}
-              variant="danger"
-              style={styles.actionButton}
-            />
-          </View>
-        </Pressable>
-      </Pressable>
-    </Modal>
+            <View style={styles.dialog}>
+              <Text style={styles.title}>{title}</Text>
+              <Text style={styles.message}>{message}</Text>
+              <View style={styles.actions}>
+                <GhostButton
+                  label={cancelLabel}
+                  onPress={onCancel}
+                  color={colors.muted}
+                  style={styles.actionButton}
+                />
+                <PrimaryButton
+                  label={confirmLabel}
+                  onPress={onConfirm}
+                  variant="danger"
+                  style={styles.actionButton}
+                />
+              </View>
+      </View>
+    </View>
+    </Modal >
   );
 }
 

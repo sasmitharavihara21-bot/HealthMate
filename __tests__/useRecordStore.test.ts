@@ -6,6 +6,7 @@ import { selectFilteredRecords, useRecordStore } from '@/features/records/store/
 jest.mock('@/features/records/data/recordRepository', () => ({
   recordRepository: {
     create: jest.fn(),
+    restore: jest.fn(),
     getAll: jest.fn(),
     getById: jest.fn(),
     getByDate: jest.fn(),
@@ -40,6 +41,7 @@ describe('useRecordStore', () => {
       isLoading: false,
       error: null,
       searchDate: null,
+      filterRange: 'all',
       lastDeleted: null,
     });
   });
@@ -109,7 +111,7 @@ describe('useRecordStore', () => {
     expect(useRecordStore.getState().todayTotals.steps).toBe(9000);
   });
 
-  it('deletes a record and allows undo within 5 seconds', async () => {
+  it('deletes a record and allows undo within 4 seconds', async () => {
     useRecordStore.setState({ records: sampleRecords });
     mockedRepo.delete.mockResolvedValueOnce(true);
     mockedRepo.getAll.mockResolvedValueOnce([sampleRecords[1]]);
@@ -124,28 +126,17 @@ describe('useRecordStore', () => {
     expect(deleted).toBe(true);
     expect(useRecordStore.getState().lastDeleted).toEqual(sampleRecords[0]);
 
-    mockedRepo.create.mockResolvedValueOnce({
-      id: 4,
-      date: sampleRecords[0].date,
-      steps: sampleRecords[0].steps,
-      calories: sampleRecords[0].calories,
-      water: sampleRecords[0].water,
-    });
+    mockedRepo.restore.mockResolvedValueOnce(sampleRecords[0]);
     mockedRepo.getAll.mockResolvedValueOnce(sampleRecords);
     mockedRepo.getTotalsForDate.mockResolvedValueOnce(sampleTotals);
 
     const undone = await useRecordStore.getState().undoDelete();
     expect(undone).toBe(true);
-    expect(mockedRepo.create).toHaveBeenCalledWith({
-      date: sampleRecords[0].date,
-      steps: sampleRecords[0].steps,
-      calories: sampleRecords[0].calories,
-      water: sampleRecords[0].water,
-    });
+    expect(mockedRepo.restore).toHaveBeenCalledWith(sampleRecords[0]);
     expect(useRecordStore.getState().lastDeleted).toBeNull();
   });
 
-  it('expires undo state after 5 seconds', async () => {
+  it('expires undo state after 4 seconds', async () => {
     useRecordStore.setState({ records: sampleRecords });
     mockedRepo.delete.mockResolvedValueOnce(true);
     mockedRepo.getAll.mockResolvedValueOnce([sampleRecords[1]]);
@@ -159,7 +150,7 @@ describe('useRecordStore', () => {
     await useRecordStore.getState().deleteRecord(2);
     expect(useRecordStore.getState().lastDeleted).toEqual(sampleRecords[0]);
 
-    jest.advanceTimersByTime(5000);
+    jest.advanceTimersByTime(4000);
     expect(useRecordStore.getState().lastDeleted).toBeNull();
 
     const undoneAfterExpiry = await useRecordStore.getState().undoDelete();
