@@ -36,6 +36,7 @@ export interface RecordState {
   searchDate: string | null;
   lastDeleted: HealthRecord | null;
   loadRecords: () => Promise<void>;
+  getRecordById: (id: number) => Promise<HealthRecord | null>;
   addRecord: (input: HealthRecordInput) => Promise<boolean>;
   updateRecord: (id: number, input: HealthRecordInput) => Promise<boolean>;
   deleteRecord: (id: number) => Promise<boolean>;
@@ -71,6 +72,19 @@ export const useRecordStore = create<RecordState>((set, get) => ({
       set({ records, todayTotals, isLoading: false });
     } catch (err: unknown) {
       set({ error: getErrorMessage(err), isLoading: false });
+    }
+  },
+
+  getRecordById: async (id) => {
+    const cached = get().records.find((r) => r.id === id);
+    if (cached) {
+      return cached;
+    }
+    try {
+      return await recordRepository.getById(id);
+    } catch (err: unknown) {
+      set({ error: getErrorMessage(err) });
+      return null;
     }
   },
 

@@ -9,6 +9,7 @@ import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { useEffect, useState } from 'react';
 
+import { Toast } from '@/core/components';
 import { initDatabase } from '@/core/db/database';
 import { colors, fontFamily } from '@/core/theme';
 
@@ -59,7 +60,18 @@ export default function RootLayout() {
             headerTintColor: colors.water,
           }}
         />
+        <Stack.Screen
+          name="records/[id]"
+          options={{
+            headerShown: true,
+            title: 'Edit Record',
+            headerStyle: { backgroundColor: colors.surface },
+            headerTitleStyle: { color: colors.ink, fontFamily: fontFamily.bold },
+            headerTintColor: colors.water,
+          }}
+        />
       </Stack>
+      <Toast />
     </>
   );
 }

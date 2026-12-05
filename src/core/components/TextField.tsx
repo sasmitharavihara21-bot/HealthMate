@@ -9,6 +9,7 @@ export type IoniconName = ComponentProps<typeof Ionicons>['name'];
 export interface TextFieldProps extends Omit<TextInputProps, 'style'> {
   label: string;
   leftIcon?: IoniconName;
+  leftIconColor?: string;
   error?: string;
   hint?: string;
   accessibilityLabel?: string;
@@ -17,12 +18,14 @@ export interface TextFieldProps extends Omit<TextInputProps, 'style'> {
 export function TextField({
   label,
   leftIcon,
+  leftIconColor,
   error,
   hint,
   accessibilityLabel,
   ...inputProps
 }: TextFieldProps) {
   const hasError = Boolean(error);
+  const resolvedIconColor = hasError ? colors.error : (leftIconColor ?? colors.muted);
 
   return (
     <View style={styles.container}>
@@ -32,7 +35,7 @@ export function TextField({
           <Ionicons
             name={leftIcon}
             size={20}
-            color={hasError ? colors.error : colors.muted}
+            color={resolvedIconColor}
             style={styles.icon}
           />
         ) : null}

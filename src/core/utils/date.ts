@@ -66,3 +66,23 @@ export function getDayInitial(dateStr: string): string {
   const parsed = new Date(Number(yearStr), Number(monthStr) - 1, Number(dayStr));
   return DAY_INITIALS[parsed.getDay()];
 }
+
+export function parseLocalDate(dateStr: string): Date {
+  const [yearStr, monthStr, dayStr] = dateStr.split('-');
+  return new Date(Number(yearStr), Number(monthStr) - 1, Number(dayStr));
+}
+
+export function formatSlashDate(dateStr: string): string {
+  if (!isValidCalendarDate(dateStr)) {
+    return dateStr;
+  }
+  const [yearStr, monthStr, dayStr] = dateStr.split('-');
+  return `${dayStr} / ${monthStr} / ${yearStr}`;
+}
+
+export function formatDisplayDateFromStr(dateStr: string): string {
+  if (!isValidCalendarDate(dateStr)) {
+    return dateStr;
+  }
+  return formatDisplayDate(parseLocalDate(dateStr));
+}

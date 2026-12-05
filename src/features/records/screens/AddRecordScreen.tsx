@@ -1,32 +1,42 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { router, useLocalSearchParams } from 'expo-router';
+import { useState } from 'react';
 
-import { colors } from '@/core/theme/tokens';
+import { useToastStore } from '@/core/components';
+import { getTodayDateString, isNotFutureDate, isValidCalendarDate } from '@/core/utils/date';
+import { RecordForm } from '@/features/records/components/RecordForm';
+import type { HealthRecordInput } from '@/features/records/model';
+import { useRecordStore } from '@/features/records/store/useRecordStore';
 
 export function AddRecordScreen() {
+  const { date } = useLocalSearchParams<{ date?: string }>();
+  const addRecord = useRecordStore((state) => state.addRecord);
+  const isLoading = useRecordStore((state) => state.isLoading);
+  const error = useRecordStore((state) => state.error);
+  const showToast = useToastStore((state) => state.showToast);
+
+  const [formKey, setFormKey] = useState(0);
+
+  const initialDate =
+    date && isValidCalendarDate(date) && isNotFutureDate(date) ? date : getTodayDateString();
+
+  const handleSubmit = async (values: HealthRecordInput) => {
+    const ok = await addRecord(values);
+    if (ok) {
+      showToast({ message: 'Record saved' });
+      setFormKey((prev) => prev + 1);
+      router.navigate('/records');
+    }
+  };
+
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>Add Record</Text>
-      <Text style={styles.subtitle}>Log steps, calories, and water intake.</Text>
-    </View>
+    <RecordForm
+      key={`${initialDate}-${formKey}`}
+      mode="add"
+      initialValues={{ date: initialDate }}
+      onSubmit={handleSubmit}
+      onCancel={() => router.back()}
+      isSubmitting={isLoading}
+      errorMessage={error}
+    />
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: colors.background,
-    padding: 24,
-  },
-  title: {
-    fontSize: 22,
-    fontWeight: '700',
-    color: colors.ink,
-    marginBottom: 8,
-  },
-  subtitle: {
-    fontSize: 15,
-    color: colors.muted,
-  },
-});
