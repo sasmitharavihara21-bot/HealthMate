@@ -7,7 +7,9 @@ import {
 } from '@expo-google-fonts/inter';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
+import { useEffect, useState } from 'react';
 
+import { initDatabase } from '@/core/db/database';
 import { colors, fontFamily } from '@/core/theme';
 
 export default function RootLayout() {
@@ -17,8 +19,28 @@ export default function RootLayout() {
     Inter_600SemiBold,
     Inter_700Bold,
   });
+  const [dbReady, setDbReady] = useState(false);
 
-  if (!fontsLoaded) {
+  useEffect(() => {
+    let active = true;
+    initDatabase()
+      .then(() => {
+        if (active) {
+          setDbReady(true);
+        }
+      })
+      .catch((error: unknown) => {
+        console.error('Failed to initialize database:', error);
+        if (active) {
+          setDbReady(true);
+        }
+      });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  if (!fontsLoaded || !dbReady) {
     return null;
   }
 
