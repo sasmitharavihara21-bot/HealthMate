@@ -120,3 +120,24 @@ export function formatWeekdayShortDate(dateStr: string): string {
   const weekday = WEEKDAY_SHORT_NAMES[date.getDay()];
   return `${weekday}, ${date.getDate()} ${SHORT_MONTH_NAMES[date.getMonth()]} ${date.getFullYear()}`;
 }
+
+export function formatWeekdayShort(dateStr: string): string {
+  if (!isValidCalendarDate(dateStr)) {
+    return dateStr;
+  }
+  return WEEKDAY_SHORT_NAMES[parseLocalDate(dateStr).getDay()];
+}
+
+export function formatShortDayMonth(dateStr: string): string {
+  if (!isValidCalendarDate(dateStr)) {
+    return dateStr;
+  }
+  const date = parseLocalDate(dateStr);
+  return `${date.getDate()} ${SHORT_MONTH_NAMES[date.getMonth()]}`;
+}
+
+export function shiftDateString(dateStr: string, deltaDays: number): string {
+  const date = parseLocalDate(dateStr);
+  date.setDate(date.getDate() + deltaDays);
+  return formatLocalDate(date);
+}

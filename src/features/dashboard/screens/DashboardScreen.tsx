@@ -41,6 +41,7 @@ export function DashboardScreen() {
   const rawStepsGoal = useGoalsStore((state) => state.stepsGoal);
   const rawCaloriesGoal = useGoalsStore((state) => state.caloriesGoal);
   const rawWaterGoal = useGoalsStore((state) => state.waterGoal);
+  const goalsHydrated = useGoalsStore((state) => state._hasHydrated);
 
   const stepsGoal = rawStepsGoal > 0 ? rawStepsGoal : DEFAULT_GOALS.steps;
   const caloriesGoal = rawCaloriesGoal > 0 ? rawCaloriesGoal : DEFAULT_GOALS.calories;
@@ -60,7 +61,7 @@ export function DashboardScreen() {
     }));
   }, [records, todayStr]);
 
-  const showInitialSkeleton = isLoading && records.length === 0;
+  const showInitialSkeleton = !goalsHydrated || (isLoading && records.length === 0);
 
   return (
     <ScrollView
