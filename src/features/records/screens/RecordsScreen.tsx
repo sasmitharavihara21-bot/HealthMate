@@ -8,10 +8,7 @@ import { formatShortMonthDate, formatWeekdayShortDate } from '@/core/utils/date'
 import { DateSearchBar } from '@/features/records/components/DateSearchBar';
 import { RecordItem } from '@/features/records/components/RecordItem';
 import type { HealthRecord } from '@/features/records/model';
-import {
-  selectFilteredRecords,
-  useRecordStore,
-} from '@/features/records/store/useRecordStore';
+import { selectFilteredRecords, useRecordStore } from '@/features/records/store/useRecordStore';
 import type { RecordFilterRange } from '@/features/records/utils/dateRange';
 
 const FILTER_CHIPS: readonly { key: RecordFilterRange; label: string }[] = [

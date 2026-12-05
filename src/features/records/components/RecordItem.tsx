@@ -13,66 +13,62 @@ export interface RecordItemProps {
   onDelete: (record: HealthRecord) => void;
 }
 
-export const RecordItem = memo(function RecordItem({
-  record,
-  onEdit,
-  onDelete,
-}: RecordItemProps) {
+export const RecordItem = memo(function RecordItem({ record, onEdit, onDelete }: RecordItemProps) {
   const fullDate = formatDisplayDateFromStr(record.date);
 
   return (
     <Card style={styles.card}>
-        <View style={styles.body}>
-          <View style={styles.topRow}>
+      <View style={styles.body}>
+        <View style={styles.topRow}>
+          <Pressable
+            onPress={() => onEdit(record.id)}
+            accessibilityRole="button"
+            accessibilityLabel={`Open record for ${fullDate}`}
+            style={styles.dateButton}
+          >
+            <Text style={styles.dateText}>{formatWeekdayShortDate(record.date)}</Text>
+          </Pressable>
+          <View style={styles.actions}>
             <Pressable
               onPress={() => onEdit(record.id)}
               accessibilityRole="button"
-              accessibilityLabel={`Open record for ${fullDate}`}
-              style={styles.dateButton}
+              accessibilityLabel={`Edit record for ${fullDate}`}
+              style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}
             >
-              <Text style={styles.dateText}>{formatWeekdayShortDate(record.date)}</Text>
+              <Ionicons name="pencil-outline" size={20} color={colors.water} />
             </Pressable>
-            <View style={styles.actions}>
-              <Pressable
-                onPress={() => onEdit(record.id)}
-                accessibilityRole="button"
-                accessibilityLabel={`Edit record for ${fullDate}`}
-                style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}
-              >
-                <Ionicons name="pencil-outline" size={20} color={colors.water} />
-              </Pressable>
-              <Pressable
-                onPress={() => onDelete(record)}
-                accessibilityRole="button"
-                accessibilityLabel={`Delete record for ${fullDate}`}
-                style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}
-              >
-                <Ionicons name="trash-outline" size={20} color={colors.error} />
-              </Pressable>
-            </View>
-          </View>
-
             <Pressable
-              onPress={() => onEdit(record.id)}
+              onPress={() => onDelete(record)}
               accessibilityRole="button"
-              accessibilityLabel={`Edit stats for ${fullDate}`}
-              style={styles.statsRow}
+              accessibilityLabel={`Delete record for ${fullDate}`}
+              style={({ pressed }) => [styles.iconButton, pressed && styles.pressed]}
             >
-              <View style={styles.statItem}>
-                <View style={[styles.dot, { backgroundColor: colors.steps }]} />
-                <Text style={styles.statText}>{record.steps.toLocaleString()} steps</Text>
-              </View>
-              <View style={styles.statItem}>
-                <View style={[styles.dot, { backgroundColor: colors.calories }]} />
-                <Text style={styles.statText}>{record.calories.toLocaleString()} kcal</Text>
-              </View>
-              <View style={styles.statItem}>
-                <View style={[styles.dot, { backgroundColor: colors.water }]} />
-                <Text style={styles.statText}>{record.water.toLocaleString()} ml</Text>
-              </View>
-    </Pressable>
-      </View >
-    </Card >
+              <Ionicons name="trash-outline" size={20} color={colors.error} />
+            </Pressable>
+          </View>
+        </View>
+
+        <Pressable
+          onPress={() => onEdit(record.id)}
+          accessibilityRole="button"
+          accessibilityLabel={`Edit stats for ${fullDate}`}
+          style={styles.statsRow}
+        >
+          <View style={styles.statItem}>
+            <View style={[styles.dot, { backgroundColor: colors.steps }]} />
+            <Text style={styles.statText}>{record.steps.toLocaleString()} steps</Text>
+          </View>
+          <View style={styles.statItem}>
+            <View style={[styles.dot, { backgroundColor: colors.calories }]} />
+            <Text style={styles.statText}>{record.calories.toLocaleString()} kcal</Text>
+          </View>
+          <View style={styles.statItem}>
+            <View style={[styles.dot, { backgroundColor: colors.water }]} />
+            <Text style={styles.statText}>{record.water.toLocaleString()} ml</Text>
+          </View>
+        </Pressable>
+      </View>
+    </Card>
   );
 });
 

@@ -71,9 +71,11 @@ const styles = StyleSheet.create({
   label: {
     ...typography.label,
     color: colors.muted,
+    flexShrink: 1,
   },
   value: {
     ...typography.metricValue,
+    flexShrink: 1,
   },
   progressSection: {
     marginTop: spacing.md,
@@ -81,5 +83,6 @@ const styles = StyleSheet.create({
   },
   goalText: {
     ...typography.caption,
+    flexShrink: 1,
   },
 });

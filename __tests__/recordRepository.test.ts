@@ -22,13 +22,7 @@ const mockDb = {
       return { lastInsertRowId: record.id, changes: 1 };
     }
     if (normalized.startsWith('UPDATE HEALTH_RECORDS')) {
-      const [date, steps, calories, water, id] = params as [
-        string,
-        number,
-        number,
-        number,
-        number,
-      ];
+      const [date, steps, calories, water, id] = params as [string, number, number, number, number];
       const idx = mockRows.findIndex((r) => r.id === id);
       if (idx === -1) {
         return { lastInsertRowId: 0, changes: 0 };
@@ -123,7 +117,8 @@ describe('database & recordRepository', () => {
     jest.clearAllMocks();
   });
 
-  it('seeds 10 dummy records on first initDatabase call', async () => {
+  it('seeds 10 dummy records on first initDatabase call and does not duplicate on second call', async () => {
+    await initDatabase();
     await initDatabase();
     const all = await recordRepository.getAll();
     expect(all).toHaveLength(10);

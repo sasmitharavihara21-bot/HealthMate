@@ -193,4 +193,47 @@ describe('RecordsScreen', () => {
       expect(screen.getByText('2 records')).toBeTruthy();
     });
   }, 15000);
+
+  it('allows undoing only the most recent delete when two deletes happen within 4 seconds', async () => {
+    await render(
+      <>
+        <RecordsScreen />
+        <Toast />
+      </>,
+    );
+
+    await waitFor(() => {
+      expect(screen.getByText('Tue, 18 Aug 2026')).toBeTruthy();
+      expect(screen.getByText('Mon, 17 Aug 2026')).toBeTruthy();
+    });
+
+    // Delete first record (18 Aug, id: 10)
+    await fireEvent.press(screen.getByLabelText('Delete record for 18 August 2026'));
+    await waitFor(() => expect(screen.getByText('Delete this record?')).toBeTruthy());
+    await fireEvent.press(screen.getByLabelText('Delete'));
+
+    await waitFor(() => {
+      expect(screen.queryByText('Tue, 18 Aug 2026')).toBeNull();
+    });
+
+    // Immediately delete second record (17 Aug, id: 9) within 4 seconds
+    await fireEvent.press(screen.getByLabelText('Delete record for 17 August 2026'));
+    await waitFor(() => expect(screen.getByText('Delete this record?')).toBeTruthy());
+    await fireEvent.press(screen.getByLabelText('Delete'));
+
+    await waitFor(() => {
+      expect(screen.queryByText('Mon, 17 Aug 2026')).toBeNull();
+      expect(screen.getByText('Record deleted')).toBeTruthy();
+    });
+
+    // Undo restores only the second (most recent) record (id: 9), not id: 10
+    await fireEvent.press(screen.getByLabelText('Undo'));
+
+    await waitFor(() => {
+      expect(mockedRepo.restore).toHaveBeenCalledTimes(1);
+      expect(mockedRepo.restore).toHaveBeenCalledWith(initialRecords[1]);
+      expect(screen.getByText('Mon, 17 Aug 2026')).toBeTruthy();
+      expect(screen.queryByText('Tue, 18 Aug 2026')).toBeNull();
+    });
+  }, 15000);
 });

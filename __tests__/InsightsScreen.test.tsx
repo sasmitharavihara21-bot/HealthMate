@@ -1,4 +1,4 @@
-import { fireEvent, render, screen, waitFor } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react-native';
 
 import { getPastDateString, getTodayDateString } from '@/core/utils/date';
 import { DEFAULT_GOALS, useGoalsStore } from '@/features/dashboard/store/useGoalsStore';
@@ -96,5 +96,43 @@ describe('InsightsScreen', () => {
       expect(useGoalsStore.getState().stepsGoal).toBe(10500);
       expect(screen.getByText('10,500 steps')).toBeTruthy();
     });
+  });
+
+  it('disables + at max goals and - at min goals for steps, calories, and water', async () => {
+    useGoalsStore.setState({
+      stepsGoal: 50000,
+      caloriesGoal: 5000,
+      waterGoal: 8000,
+    });
+
+    await render(<InsightsScreen />);
+
+    expect(screen.getByLabelText('Increase steps goal').props.accessibilityState.disabled).toBe(
+      true,
+    );
+    expect(screen.getByLabelText('Increase calories goal').props.accessibilityState.disabled).toBe(
+      true,
+    );
+    expect(screen.getByLabelText('Increase water goal').props.accessibilityState.disabled).toBe(
+      true,
+    );
+
+    await act(async () => {
+      useGoalsStore.setState({
+        stepsGoal: 1000,
+        caloriesGoal: 100,
+        waterGoal: 500,
+      });
+    });
+
+    expect(screen.getByLabelText('Decrease steps goal').props.accessibilityState.disabled).toBe(
+      true,
+    );
+    expect(screen.getByLabelText('Decrease calories goal').props.accessibilityState.disabled).toBe(
+      true,
+    );
+    expect(screen.getByLabelText('Decrease water goal').props.accessibilityState.disabled).toBe(
+      true,
+    );
   });
 });

@@ -3,10 +3,7 @@ import { create } from 'zustand';
 import { getPastDateString, getTodayDateString } from '@/core/utils/date';
 import { recordRepository } from '@/features/records/data/recordRepository';
 import type { DailyTotals, HealthRecord, HealthRecordInput } from '@/features/records/model';
-import {
-  filterRecordsByRange,
-  type RecordFilterRange,
-} from '@/features/records/utils/dateRange';
+import { filterRecordsByRange, type RecordFilterRange } from '@/features/records/utils/dateRange';
 
 const UNDO_TIMEOUT_MS = 4000;
 
@@ -128,7 +125,8 @@ export const useRecordStore = create<RecordState>((set, get) => ({
   deleteRecord: async (id) => {
     set({ isLoading: true, error: null });
     try {
-      const existing = get().records.find((r) => r.id === id) ?? (await recordRepository.getById(id));
+      const existing =
+        get().records.find((r) => r.id === id) ?? (await recordRepository.getById(id));
       const deleted = await recordRepository.delete(id);
       if (!deleted) {
         set({ error: 'Record not found', isLoading: false });
@@ -210,7 +208,10 @@ export function selectFilteredRecords(
   return filterRecordsByRange(state.records, state.filterRange);
 }
 
-export function selectLastNDaysTotals(records: readonly HealthRecord[], days: number): DailyTotals[] {
+export function selectLastNDaysTotals(
+  records: readonly HealthRecord[],
+  days: number,
+): DailyTotals[] {
   const byDate = new Map<string, DailyTotals>();
   for (const record of records) {
     const existing = byDate.get(record.date) ?? {

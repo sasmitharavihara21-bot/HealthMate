@@ -32,12 +32,7 @@ export function TextField({
       <Text style={styles.label}>{label}</Text>
       <View style={[styles.inputWrapper, hasError && styles.inputWrapperError]}>
         {leftIcon ? (
-          <Ionicons
-            name={leftIcon}
-            size={20}
-            color={resolvedIconColor}
-            style={styles.icon}
-          />
+          <Ionicons name={leftIcon} size={20} color={resolvedIconColor} style={styles.icon} />
         ) : null}
         <TextInput
           style={styles.input}

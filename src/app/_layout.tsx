@@ -7,11 +7,12 @@ import {
 } from '@expo-google-fonts/inter';
 import { Stack } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
-import { Toast } from '@/core/components';
+import { EmptyState, ErrorBoundary, Toast } from '@/core/components';
 import { initDatabase } from '@/core/db/database';
-import { colors, fontFamily } from '@/core/theme';
+import { colors, fontFamily, spacing } from '@/core/theme';
 
 export default function RootLayout() {
   const [fontsLoaded] = useFonts({
@@ -21,8 +22,9 @@ export default function RootLayout() {
     Inter_700Bold,
   });
   const [dbReady, setDbReady] = useState(false);
+  const [dbError, setDbError] = useState<string | null>(null);
 
-  useEffect(() => {
+  const runInit = useCallback(() => {
     let active = true;
     initDatabase()
       .then(() => {
@@ -31,9 +33,10 @@ export default function RootLayout() {
         }
       })
       .catch((error: unknown) => {
-        console.error('Failed to initialize database:', error);
         if (active) {
-          setDbReady(true);
+          const message =
+            error instanceof Error ? error.message : 'Unable to initialize local database.';
+          setDbError(message);
         }
       });
     return () => {
@@ -41,25 +44,45 @@ export default function RootLayout() {
     };
   }, []);
 
-  if (!fontsLoaded || !dbReady) {
+  useEffect(() => runInit(), [runInit]);
+
+  const handleRetry = useCallback(() => {
+    setDbError(null);
+    setDbReady(false);
+    runInit();
+  }, [runInit]);
+
+  if (!fontsLoaded) {
     return null;
   }
 
+  if (dbError) {
+    return (
+      <View style={styles.centered}>
+        <EmptyState
+          icon="server-outline"
+          title="Database unavailable"
+          message={dbError}
+          actionLabel="Retry"
+          onAction={handleRetry}
+        />
+      </View>
+    );
+  }
+
+  if (!dbReady) {
+    return (
+      <View style={styles.centered} accessibilityLabel="Initializing application">
+        <ActivityIndicator size="large" color={colors.water} />
+      </View>
+    );
+  }
+
   return (
-    <>
+    <ErrorBoundary>
       <StatusBar style="dark" />
       <Stack screenOptions={{ headerShown: false }}>
         <Stack.Screen name="(tabs)" />
-        <Stack.Screen
-          name="preview"
-          options={{
-            headerShown: true,
-            title: 'Components Preview',
-            headerStyle: { backgroundColor: colors.surface },
-            headerTitleStyle: { color: colors.ink, fontFamily: fontFamily.bold },
-            headerTintColor: colors.water,
-          }}
-        />
         <Stack.Screen
           name="records/[id]"
           options={{
@@ -72,6 +95,16 @@ export default function RootLayout() {
         />
       </Stack>
       <Toast />
-    </>
+    </ErrorBoundary>
   );
 }
+
+const styles = StyleSheet.create({
+  centered: {
+    flex: 1,
+    alignItems: 'center',
+    justifyContent: 'center',
+    backgroundColor: colors.background,
+    padding: spacing.lg,
+  },
+});

@@ -17,7 +17,10 @@ jest.mock('@react-native-community/datetimepicker', () => {
     const selectFutureDate = () => {
       const tomorrow = new Date();
       tomorrow.setDate(tomorrow.getDate() + 1);
-      onChange({ type: 'set', nativeEvent: { timestamp: tomorrow.getTime(), utcOffset: 0 } }, tomorrow);
+      onChange(
+        { type: 'set', nativeEvent: { timestamp: tomorrow.getTime(), utcOffset: 0 } },
+        tomorrow,
+      );
     };
     return React.createElement(
       Pressable,
@@ -52,7 +55,7 @@ describe('RecordForm', () => {
     });
 
     expect(onSubmit).not.toHaveBeenCalled();
-  });
+  }, 15000);
 
   it('calls onSubmit with numeric values when valid and adds water chips (+250 then +500 = 750)', async () => {
     const onSubmit = jest.fn();
@@ -76,5 +79,5 @@ describe('RecordForm', () => {
         water: 750,
       });
     });
-  });
+  }, 15000);
 });

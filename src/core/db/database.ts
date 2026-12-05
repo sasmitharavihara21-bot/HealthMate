@@ -45,19 +45,24 @@ export function getDatabase(): Promise<SQLite.SQLiteDatabase> {
 export function initDatabase(): Promise<void> {
   if (!initPromise) {
     initPromise = (async () => {
-      const db = await getDatabase();
-      await db.execAsync(CREATE_TABLE_SQL);
+      try {
+        const db = await getDatabase();
+        await db.execAsync(CREATE_TABLE_SQL);
 
-      const row = await db.getFirstAsync<{ count: number }>(
-        'SELECT COUNT(*) AS count FROM health_records',
-      );
-      if ((row?.count ?? 0) === 0) {
-        for (const entry of SEED_OFFSETS) {
-          await db.runAsync(
-            'INSERT INTO health_records (date, steps, calories, water) VALUES (?, ?, ?, ?)',
-            [getPastDateString(entry.daysAgo), entry.steps, entry.calories, entry.water],
-          );
+        const row = await db.getFirstAsync<{ count: number }>(
+          'SELECT COUNT(*) AS count FROM health_records',
+        );
+        if ((row?.count ?? 0) === 0) {
+          for (const entry of SEED_OFFSETS) {
+            await db.runAsync(
+              'INSERT INTO health_records (date, steps, calories, water) VALUES (?, ?, ?, ?)',
+              [getPastDateString(entry.daysAgo), entry.steps, entry.calories, entry.water],
+            );
+          }
         }
+      } catch (err) {
+        initPromise = null;
+        throw err;
       }
     })();
   }

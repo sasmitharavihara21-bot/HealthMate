@@ -7,10 +7,7 @@ import { Card, EmptyState, MetricCard, PrimaryButton } from '@/core/components';
 import { colors, fontFamily, radius, spacing, typography } from '@/core/theme';
 import { formatDisplayDate, getDayInitial, getTodayDateString } from '@/core/utils/date';
 import { DEFAULT_GOALS, useGoalsStore } from '@/features/dashboard/store/useGoalsStore';
-import {
-  selectLastNDaysTotals,
-  useRecordStore,
-} from '@/features/records/store/useRecordStore';
+import { selectLastNDaysTotals, useRecordStore } from '@/features/records/store/useRecordStore';
 
 function DashboardSkeleton() {
   return (

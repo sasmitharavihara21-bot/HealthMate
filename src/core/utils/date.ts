@@ -27,9 +27,7 @@ export function isValidCalendarDate(dateStr: string): boolean {
   const day = Number(dayStr);
   const parsed = new Date(year, month - 1, day);
   return (
-    parsed.getFullYear() === year &&
-    parsed.getMonth() === month - 1 &&
-    parsed.getDate() === day
+    parsed.getFullYear() === year && parsed.getMonth() === month - 1 && parsed.getDate() === day
   );
 }
 

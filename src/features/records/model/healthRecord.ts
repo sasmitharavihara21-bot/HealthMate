@@ -65,7 +65,10 @@ function createIntStringField(max: number, message: string) {
 export const healthRecordFormSchema = z.object({
   date: dateFieldSchema,
   steps: createIntStringField(RECORD_LIMITS.stepsMax, 'Enter a whole number from 0 to 100,000'),
-  calories: createIntStringField(RECORD_LIMITS.caloriesMax, 'Enter a whole number from 0 to 10,000'),
+  calories: createIntStringField(
+    RECORD_LIMITS.caloriesMax,
+    'Enter a whole number from 0 to 10,000',
+  ),
   water: createIntStringField(RECORD_LIMITS.waterMax, 'Enter a whole number from 0 to 10,000'),
 });
 

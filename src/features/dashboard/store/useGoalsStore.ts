@@ -37,43 +37,43 @@ export interface GoalsState {
   resetGoals: () => void;
 }
 
-      export const useGoalsStore = create<GoalsState>()(
-        persist(
-          (set) => ({
-            stepsGoal: DEFAULT_GOALS.steps,
-            caloriesGoal: DEFAULT_GOALS.calories,
-            waterGoal: DEFAULT_GOALS.water,
-            _hasHydrated: false,
-            setHasHydrated: (hydrated) => set({ _hasHydrated: hydrated }),
-            setGoal: (metric, value) => {
-              const clamped = clampGoal(metric, value);
-              if (metric === 'steps') {
-                set({ stepsGoal: clamped });
-              } else if (metric === 'calories') {
-                set({ caloriesGoal: clamped });
-              } else {
-                set({ waterGoal: clamped });
-              }
-            },
-            resetGoals: () =>
-              set({
-                stepsGoal: DEFAULT_GOALS.steps,
-                caloriesGoal: DEFAULT_GOALS.calories,
-                waterGoal: DEFAULT_GOALS.water,
-              }),
-          }),
-{
-  name: 'healthmate-goals',
-    version: 1,
-      storage: createJSONStorage(() => AsyncStorage),
-        partialize: (state) => ({
-          stepsGoal: state.stepsGoal,
-          caloriesGoal: state.caloriesGoal,
-          waterGoal: state.waterGoal,
+export const useGoalsStore = create<GoalsState>()(
+  persist(
+    (set) => ({
+      stepsGoal: DEFAULT_GOALS.steps,
+      caloriesGoal: DEFAULT_GOALS.calories,
+      waterGoal: DEFAULT_GOALS.water,
+      _hasHydrated: false,
+      setHasHydrated: (hydrated) => set({ _hasHydrated: hydrated }),
+      setGoal: (metric, value) => {
+        const clamped = clampGoal(metric, value);
+        if (metric === 'steps') {
+          set({ stepsGoal: clamped });
+        } else if (metric === 'calories') {
+          set({ caloriesGoal: clamped });
+        } else {
+          set({ waterGoal: clamped });
+        }
+      },
+      resetGoals: () =>
+        set({
+          stepsGoal: DEFAULT_GOALS.steps,
+          caloriesGoal: DEFAULT_GOALS.calories,
+          waterGoal: DEFAULT_GOALS.water,
         }),
-          onRehydrateStorage: () => (state) => {
-            state?.setHasHydrated(true);
-          },
+    }),
+    {
+      name: 'healthmate-goals',
+      version: 1,
+      storage: createJSONStorage(() => AsyncStorage),
+      partialize: (state) => ({
+        stepsGoal: state.stepsGoal,
+        caloriesGoal: state.caloriesGoal,
+        waterGoal: state.waterGoal,
+      }),
+      onRehydrateStorage: () => (state) => {
+        state?.setHasHydrated(true);
+      },
     },
   ),
 );

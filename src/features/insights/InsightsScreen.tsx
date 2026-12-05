@@ -301,103 +301,107 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-    segmentButtonSelected: {
-      backgroundColor: colors.water,
-    },
-    segmentText: {
-      fontFamily: fontFamily.semibold,
-      fontSize: 15,
-      color: colors.ink,
-    },
-      segmentTextSelected: {
-        color: colors.white,
-      },
-      centered: {
-        paddingVertical: spacing.xxl,
-        alignItems: 'center',
-        justifyContent: 'center',
-      },
-      tilesRow: {
-        flexDirection: 'row',
-        gap: spacing.sm,
-      },
-      tile: {
-        flex: 1,
-        padding: spacing.md,
-        gap: spacing.xs,
-      },
-      tileLabel: {
-        ...typography.caption,
-      },
-      tileValue: {
-        fontFamily: fontFamily.bold,
-        fontSize: 18,
-        color: colors.ink,
-      },
-      sectionTitle: {
-        ...typography.title,
-        marginBottom: spacing.sm,
-      },
-      chartWrapper: {
-        alignItems: 'center',
-        overflow: 'hidden',
-      },
-      axisText: {
-        fontFamily: fontFamily.regular,
-        fontSize: 11,
-        color: colors.muted,
-      },
-      goalsCard: {
-        gap: spacing.sm,
-      },
-      goalsList: {
-        gap: spacing.sm,
-      },
-      goalRow: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        minHeight: 44,
-      },
-      goalLabelGroup: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: spacing.sm,
-      },
-      dot: {
-        width: 10,
-        height: 10,
-        borderRadius: 5,
-      },
-      goalName: {
-        ...typography.label,
-      },
-      stepperGroup: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        gap: spacing.xs,
-      },
-      stepButton: {
-        width: 44,
-        height: 44,
-        borderRadius: radius.md,
-        borderWidth: 1,
-        borderColor: colors.border,
-        backgroundColor: colors.background,
-        alignItems: 'center',
-        justifyContent: 'center',
-      },
-      stepButtonDisabled: {
-        opacity: 0.35,
-      },
-      pressed: {
-        opacity: 0.7,
-      },
-      goalValue: {
-        minWidth: 96,
-        textAlign: 'center',
-        fontFamily: fontFamily.semibold,
-        fontSize: 14,
-        color: colors.ink,
-      },
-    });
+  segmentButtonSelected: {
+    backgroundColor: colors.water,
+  },
+  segmentText: {
+    fontFamily: fontFamily.semibold,
+    fontSize: 15,
+    color: colors.ink,
+  },
+  segmentTextSelected: {
+    color: colors.white,
+  },
+  centered: {
+    paddingVertical: spacing.xxl,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  tilesRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    gap: spacing.sm,
+  },
+  tile: {
+    flex: 1,
+    minWidth: 96,
+    padding: spacing.md,
+    gap: spacing.xs,
+  },
+  tileLabel: {
+    ...typography.caption,
+  },
+  tileValue: {
+    fontFamily: fontFamily.bold,
+    fontSize: 18,
+    color: colors.ink,
+  },
+  sectionTitle: {
+    ...typography.title,
+    marginBottom: spacing.sm,
+  },
+  chartWrapper: {
+    alignItems: 'center',
+    overflow: 'hidden',
+  },
+  axisText: {
+    fontFamily: fontFamily.regular,
+    fontSize: 11,
+    color: colors.muted,
+  },
+  goalsCard: {
+    gap: spacing.sm,
+  },
+  goalsList: {
+    gap: spacing.sm,
+  },
+  goalRow: {
+    flexDirection: 'row',
+    flexWrap: 'wrap',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: spacing.sm,
+    minHeight: 44,
+  },
+  goalLabelGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.sm,
+  },
+  dot: {
+    width: 10,
+    height: 10,
+    borderRadius: 5,
+  },
+  goalName: {
+    ...typography.label,
+  },
+  stepperGroup: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: spacing.xs,
+  },
+  stepButton: {
+    width: 44,
+    height: 44,
+    borderRadius: radius.md,
+    borderWidth: 1,
+    borderColor: colors.border,
+    backgroundColor: colors.background,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  stepButtonDisabled: {
+    opacity: 0.35,
+  },
+  pressed: {
+    opacity: 0.7,
+  },
+  goalValue: {
+    minWidth: 96,
+    textAlign: 'center',
+    fontFamily: fontFamily.semibold,
+    fontSize: 14,
+    color: colors.ink,
+  },
+});
