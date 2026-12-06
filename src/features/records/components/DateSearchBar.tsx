@@ -15,13 +15,14 @@ export interface DateSearchBarProps {
 export function DateSearchBar({ searchDate, onSelectDate, onClear }: DateSearchBarProps) {
   const [showPicker, setShowPicker] = useState(false);
 
-  const handleChange = (_event: DateTimePickerEvent, selected?: Date) => {
+  const handleChange = (event: DateTimePickerEvent, selected?: Date) => {
     if (Platform.OS !== 'ios') {
       setShowPicker(false);
     }
-    if (selected) {
-      onSelectDate(formatLocalDate(selected));
+    if (event.type === 'dismissed' || !selected) {
+      return;
     }
+    onSelectDate(formatLocalDate(selected));
   };
 
   const pickerValue = searchDate ? parseLocalDate(searchDate) : new Date();
